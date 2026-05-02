@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -138,9 +139,9 @@ fun BottomTextWithButtons(
     isNextEnabled: Boolean
     ) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.padding(bottom = 80.dp).fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceEvenly
+        verticalArrangement = Arrangement.Bottom
         ) {
         Column(
             modifier = Modifier
@@ -161,12 +162,14 @@ fun BottomTextWithButtons(
                 )
             }
         }
+        Spacer(modifier = Modifier.height(20.dp))
         Row() {
             Button(onClick = onPreviousClick,
                 enabled = isPreviousEnabled,
                 modifier = Modifier.width(120.dp)) {
                 Text("Previous")
             }
+            Spacer(modifier = Modifier.width(32.dp))
             Button(onClick = onNextClick,
                 enabled = isNextEnabled,
                 modifier = Modifier.width(120.dp)) {
